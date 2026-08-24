@@ -3,24 +3,23 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
-class ContactFormSubmitted extends Mailable
+class NewLeadNotificationMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $contactData;
+    public $leadData;
 
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct($contactData)
+    public function __construct($leadData)
     {
-        $this->contactData = $contactData;
+        $this->leadData = $leadData;
     }
 
     /**
@@ -30,7 +29,7 @@ class ContactFormSubmitted extends Mailable
      */
     public function build()
     {
-        return $this->subject('Nuevo Contacto desde la Landing Page')
-                    ->markdown('emails.contact');
+        return $this->subject('Nuevo Prospecto Registrado - MWComenius')
+                    ->view('emails.new_lead_notification');
     }
 }
